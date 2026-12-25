@@ -1,7 +1,7 @@
 # 新地图 / 背景主题接入改造指南
 
 > 面向：直接接手改代码的人 / 另一个 AI。  
-> 版本：主仓库 `capital-monopoly-10` 提交 `a3a30cb` 快照（2026-12-25）。  
+> 版本：主仓库 `capital-monopoly-10` 提交 `6f83f08` 快照（2026-12-26，含不剧透模式）。  
 > 配套：根目录 `README.md`、`capital-monopoly-10-source.zip`、`public/themes/README.md`。
 
 ---
@@ -226,7 +226,7 @@ c.drawImage(this.layer, 0, 0, 1920, 1080);
 - **浅色主题套用固定深色弹窗**：`overlays.js` 的遮罩/终局/部分面板底色是硬编码；请一起调整，或保留深色弹窗作为对比设计。
 - **`T` 键/URL 主题不生效**：`theme.js` 只加载 `manifest.themes` 里登记的 id；`file` 路径需为 `/themes/board-xxx.json`；JSON 的 `id` 必须等于 manifest 的 `id`（`theme.js` 以 manifest id 为键，`loadThemeArt` 用 theme.id 缓存）。
 - **素材缓存**：`theme.js` 与 `board.js` 的图片/主题请求使用 `cache:'no-cache'`/Image 缓存；替换同名图片后如未生效，Ctrl+F5 清浏览器缓存。
-- **章节依赖**：`board.js` 依赖 `geometry.js`、`draw.js`、`icons.js`、`public/js/assets.js`；`game.js` 依赖上述 + `panels.js`、`overlays.js`、`theme.js`、`net.js`；单文件背包若只拷 `board.js` 到非快照版本主仓库，注意确认 `loadThemeArt`/`boardSignature` 等接口版本一致（本包对齐主仓库 `a3a30cb`，最稳妥直接用 ZIP）。
+- **章节依赖**：`board.js` 依赖 `geometry.js`、`draw.js`、`icons.js`、`public/js/assets.js`；`game.js` 依赖上述 + `panels.js`、`overlays.js`、`theme.js`、`net.js`；单文件背包若只拷 `board.js` 到非快照版本主仓库，注意确认 `loadThemeArt`/`boardSignature` 等接口版本一致（本包对齐主仓库 `6f83f08`，最稳妥直接用 ZIP）。
 
 ---
 
@@ -247,4 +247,4 @@ c.drawImage(this.layer, 0, 0, 1920, 1080);
 
 ---
 
-*本指南随副仓库快照 `a3a30cb` 生成；行号为该快照的大致位置，若后续主仓库改动导致偏移，请以函数名在文件内检索为准。*
+*本指南随副仓库快照 `6f83f08` 生成（本次仅文案/不剧透逻辑更新，主题 API 未变）；行号为该快照的大致位置，若后续主仓库改动导致偏移，请以函数名在文件内检索为准。*
